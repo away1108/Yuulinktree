@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>yuulinktree</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 500px;
+      padding: 40px 30px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #f0f0f0;
+      margin-bottom: 20px;
+      animation: popIn 0.6s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .bio {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .link-item {
+      background: #f8f9fa;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .link-item:hover {
+      background: #e9ecef;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .link-item i {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Animasi muncul bertahap */
+    .link-item.animate {
+      animation: slideUp 0.5s forwards;
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 30px 20px;
+      }
+      .name {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="name">Yuuu</h1>
+    <p class="bio">sekedar player minecraft 
+    gtg:jamal321fc</p>
+
+    <div class="links">
+      <a href="https://whatsapp.com/channel/0029Vb6h1o27tkj1cKAoYe3b" target="_blank" class="link-item">
+        <i class="fab fa-whatsapp"></i> saluran wa
+      </a>
+      <a href="https://chat.whatsapp.com/JE0dOwNIHQRH9vUsTsm9nm?mode=ems_copy_t" target="_blank" class="link-item">
+        <i class="fab fa-whatsapp"></i> grup ngobrol
+      </a>
+      <a href="https://www.instagram.com/yuugtg343?igsh=YzljYTk1ODg3Zg==" target="_blank" class="link-item">
+        <i class="fab fa-instagram"></i> instagram
+      </a>
+      <a href="https://www.tiktok.com/@waifu_edits2?_t=ZS-90LrH8Vsuk3&_r=1" target="_blank" class="link-item">
+        <i class="fab fa-tiktok"></i> TikTok ke 2
+      </a>
+    </div>
+
+    <footer>
+      di buat oleh yuu
+    </footer>
+  </div>
+
+  <script>
+    // Animasi muncul bertahap untuk setiap link
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('.link-item');
+      links.forEach((link, index) => {
+        setTimeout(() => {
+          link.classList.add('animate');
+        }, 200 * index); // delay 200ms per item
+      });
+    });
+  </script>
+
+</body>
+</html>
